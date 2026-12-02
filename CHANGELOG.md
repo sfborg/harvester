@@ -5,8 +5,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-02 Wed
+
 Add [#26]: AviList.
+Add: Open Tree of Life Taxonomy (OTT).
+Add: Brazilian Flora and Fauna.
+Add: Mammal Diversity Database.
+Add: WoRMS.
+Add: IUCN.
+Add: generic Catalogue of Life ChecklistBank (CLB) source, CLB registry,
+  WSC example.
+Add: cache tokens, always keep source in sources dir.
+Change: -d and -v flags refactored to be dry.
+Change: update sflib, sfga; InferBasionyms in interface.
+Change: remove sf dependency from CLB, remove CLB options.
+Change: update modules.
 Fix: keep issued date provided by a source unless -d flag is given.
+Fix: Arctos duplicates.
+Fix: go.sum.
 
 ## [v0.2.2] - 2026-03-14 Sat
 
@@ -59,11 +75,13 @@ Add: initial commit
 
 This document follows [changelog guidelines]
 
+[v0.3.0]: https://github.com/sfborg/harvester/tree/v0.2.2...v0.3.0
 [v0.2.2]: https://github.com/sfborg/harvester/tree/v0.2.1...v0.2.2
 [v0.2.1]: https://github.com/sfborg/harverster/tree/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/sfborg/harverster/tree/v0.1.0...v0.2.0
 [v0.1.0]: https://github.com/sfborg/harverster/tree/v0.0.0...v0.1.0
 [v0.0.0]: https://github.com/sfborg/harverster/tree/v0.0.0
+[#26]: https://github.com/sfborg/harvester/issues/26
 [#25]: https://github.com/sfborg/harvester/issues/25
 [#24]: https://github.com/sfborg/harvester/issues/24
 [#23]: https://github.com/sfborg/harvester/issues/23
