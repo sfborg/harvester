@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log/slog"
+	"time"
 
 	"github.com/gnames/gn"
 	"github.com/sfborg/harvester/internal/list"
@@ -29,8 +30,11 @@ type metaOverrideArchive struct {
 }
 
 func (m *metaOverrideArchive) InsertMeta(meta *coldp.Meta) error {
-	if m.cfg.ArchiveDate != "" {
+	switch {
+	case m.cfg.ArchiveDate != "":
 		meta.Issued = m.cfg.ArchiveDate
+	case meta.Issued == "":
+		meta.Issued = time.Now().Format("2006-01-02")
 	}
 	if m.cfg.ArchiveVersion != "" {
 		meta.Version = m.cfg.ArchiveVersion

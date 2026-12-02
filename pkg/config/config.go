@@ -3,7 +3,6 @@ package config
 import (
 	"os"
 	"path/filepath"
-	"time"
 
 	"github.com/gnames/gnfmt"
 	"github.com/gnames/gnlib/ent/nomcode"
@@ -36,6 +35,8 @@ type Config struct {
 	Code nomcode.Code
 
 	// ArchiveDate is used to set 'Issued' field in CoLDP/SFGA metadata.
+	// When empty, the date provided by a source is kept, or today's date
+	// is used if the source does not provide one.
 	ArchiveDate string
 
 	// ArchiveDate is used to set 'Version' firle for CoLDP/SFGA metadata.
@@ -299,16 +300,12 @@ func New(opts ...Option) Config {
 	}
 	cacheDir = filepath.Join(cacheDir, "sfborg", "harvester")
 
-	currentTime := time.Now()
-	today := currentTime.Format("2006-01-02")
-
 	res := Config{
 		CacheDir:          cacheDir,
 		JobsNum:           jobsNum,
 		Code:              nomcode.Unknown,
 		BadRow:            gnfmt.ProcessBadRow,
 		BatchSize:         50_000,
-		ArchiveDate:       today,
 		CLBApi:            "https://api.checklistbank.org",
 		CLBFormat:         "ColDP",
 		CLBSynonyms:       true,

@@ -5,6 +5,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Add [#26]: AviList.
+Fix: keep issued date provided by a source unless -d flag is given.
+
 ## [v0.2.2] - 2026-03-14 Sat
 
 Add [#25]: WCVP.

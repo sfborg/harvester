@@ -2,6 +2,7 @@ package list
 
 import (
 	"github.com/sfborg/harvester/internal/sources/arctos"
+	"github.com/sfborg/harvester/internal/sources/avilist"
 	"github.com/sfborg/harvester/internal/sources/brasilefauna"
 	"github.com/sfborg/harvester/internal/sources/brasilflora"
 	"github.com/sfborg/harvester/internal/sources/mdd"
@@ -33,6 +34,7 @@ func GetDataSets(cfg config.Config) map[string]data.Convertor {
 	//  values are the corresponding data converters.
 	ds := []data.Convertor{
 		arctos.New(cfg),
+		avilist.New(cfg),
 		mdd.New(cfg),
 		ipni.New(cfg),
 		grin.New(cfg),
