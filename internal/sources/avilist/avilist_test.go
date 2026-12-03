@@ -69,3 +69,31 @@ func TestHeaderIndex(t *testing.T) {
 	_, err = headerIndex(hdr[1:])
 	assert.NotNil(err)
 }
+
+func TestOtherVernCols(t *testing.T) {
+	assert := assert.New(t)
+	hdr := []string{"#", "ENGLISH NAME: AVILIST", "RANGE",
+		"English name: Clements v2025", " ENGLISH NAME: BIRDLIFE v9 "}
+	res := otherVernCols(hdr)
+	assert.Equal([]vernCol{
+		{idx: 3, header: "English name: Clements v2025"},
+		{idx: 4, header: "ENGLISH NAME: BIRDLIFE v9"},
+	}, res)
+}
+
+func TestOtherVernaculars(t *testing.T) {
+	assert := assert.New(t)
+	r := record{
+		vernacular: "Common Ostrich",
+		otherVerns: []otherVern{
+			{source: "ENGLISH NAME: CLEMENTS", name: "common ostrich"},
+			{source: "ENGLISH NAME: BIRDLIFE", name: "Ostrich"},
+			{source: "ENGLISH NAME: OTHER", name: "Ostrich"},
+		},
+	}
+	res := otherVernaculars("1", r)
+	assert.Len(res, 1)
+	assert.Equal("Ostrich", res[0].Name)
+	assert.Equal("ENGLISH NAME: BIRDLIFE", res[0].Remarks)
+	assert.False(res[0].Preferred.Valid)
+}

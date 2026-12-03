@@ -33,6 +33,23 @@ type record struct {
 	title        string
 	descURL      string
 	protonym     string
+
+	// otherVerns are English names from other checklists
+	// (for example Clements or BirdLife).
+	otherVerns []otherVern
+}
+
+// otherVern is an English name taken from a non-AviList column.
+type otherVern struct {
+	// source is the column header, like "ENGLISH NAME: CLEMENTS v2025".
+	source string
+	name   string
+}
+
+// vernCol is a position of a non-AviList English name column.
+type vernCol struct {
+	idx    int
+	header string
 }
 
 // Column headers of the main sheet. Headers that contain a version
@@ -46,6 +63,7 @@ const (
 	hAuthority    = "AUTHORITY"
 	hBiblio       = "BIBLIOGRAPHIC DETAILS"
 	hVernacular   = "ENGLISH NAME: AVILIST"
+	hVernPrefix   = "ENGLISH NAME:"
 	hChanges      = " CHANGES"
 	hProposal     = "PROPOSAL NUMBER"
 	hDecision     = "DECISION SUMMARY"
@@ -84,6 +102,7 @@ func (a *avilist) readRecords() ([]record, error) {
 	if err != nil {
 		return nil, err
 	}
+	vernCols := otherVernCols(rows[0])
 
 	res := make([]record, 0, len(rows)-1)
 	for _, row := range rows[1:] {
@@ -98,6 +117,17 @@ func (a *avilist) readRecords() ([]record, error) {
 			continue
 		}
 		ordinal, _ := strconv.Atoi(get(hOrdinal))
+		var verns []otherVern
+		for _, vc := range vernCols {
+			if vc.idx >= len(row) {
+				continue
+			}
+			name := strings.TrimSpace(row[vc.idx])
+			if name != "" {
+				verns = append(verns,
+					otherVern{source: vc.header, name: name})
+			}
+		}
 		res = append(res, record{
 			ordinal:      ordinal,
 			rank:         get(hRank),
@@ -122,6 +152,7 @@ func (a *avilist) readRecords() ([]record, error) {
 			title:        get(hTitle),
 			descURL:      get(hDescURL),
 			protonym:     get(hProtonym),
+			otherVerns:   verns,
 		})
 	}
 	return res, nil
@@ -136,6 +167,21 @@ func mainSheet(sheets []string) string {
 		}
 	}
 	return sheets[0]
+}
+
+// otherVernCols finds English name columns of checklists other than
+// AviList, for example "ENGLISH NAME: CLEMENTS v2025".
+func otherVernCols(hdr []string) []vernCol {
+	var res []vernCol
+	for i, v := range hdr {
+		v = strings.TrimSpace(v)
+		up := strings.ToUpper(v)
+		if !strings.HasPrefix(up, hVernPrefix) || up == hVernacular {
+			continue
+		}
+		res = append(res, vernCol{idx: i, header: v})
+	}
+	return res
 }
 
 // headerIndex maps known column headers to their positions and

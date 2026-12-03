@@ -3,6 +3,7 @@ package avilist
 import (
 	"fmt"
 	"log/slog"
+	"strings"
 
 	"github.com/sfborg/sflib/pkg/coldp"
 )
@@ -28,6 +29,7 @@ func (a *avilist) importTaxonData(recs []record, ids []string) error {
 				Preferred: coldp.ToBool(true),
 			})
 		}
+		verns = append(verns, otherVernaculars(id, r)...)
 		if r.rangeText != "" {
 			dists = append(dists, coldp.Distribution{
 				TaxonID:   id,
@@ -68,4 +70,26 @@ func (a *avilist) importTaxonData(recs []record, ids []string) error {
 		"vernaculars", len(verns), "distributions", len(dists),
 		"type_materials", len(types), "iucn", len(props))
 	return nil
+}
+
+// otherVernaculars returns English names from other checklists that
+// differ from the AviList name. They are not marked as preferred, and
+// their source column is kept in remarks. Duplicates are skipped.
+func otherVernaculars(id string, r record) []coldp.Vernacular {
+	var res []coldp.Vernacular
+	seen := map[string]struct{}{strings.ToLower(r.vernacular): {}}
+	for _, v := range r.otherVerns {
+		key := strings.ToLower(v.name)
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		res = append(res, coldp.Vernacular{
+			TaxonID:  id,
+			Name:     v.name,
+			Language: "eng",
+			Remarks:  v.source,
+		})
+	}
+	return res
 }
