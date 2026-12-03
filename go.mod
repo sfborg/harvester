@@ -8,7 +8,7 @@ require (
 	github.com/gnames/gn v0.1.4
 	github.com/gnames/gnfmt v0.6.5
 	github.com/gnames/gnlib v0.72.0
-	github.com/gnames/gnparser v1.15.2
+	github.com/gnames/gnparser v1.15.3
 	github.com/gnames/gnsys v0.4.4
 	github.com/gnames/gnuuid v0.2.0
 	github.com/google/uuid v1.6.0
@@ -78,7 +78,7 @@ require (
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
+	golang.org/x/telemetry v0.0.0-20261202151440-a64a06f94404 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/tools v0.53.0 // indirect
 	gopkg.in/ini.v1 v1.66.2 // indirect
